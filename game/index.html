@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORD FORGE</title>
+<meta name="description" content="WORD FORGE: an original word game. Melt letters, forge words, master the forge in 90 seconds.">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div id="app">
+    <section id="screen-title">
+      <h1>WORD FORGE</h1>
+      <p class="subtitle">Melt letters. Forge words. Master the forge.</p>
+      <div class="rules-box">
+        <h3>HOW TO PLAY</h3>
+        <ul>
+          <li>Build a word from the 10-letter rack (3+ letters). Click tiles or type on keyboard.</li>
+          <li>Hit <strong>ENTER</strong> or <strong>FORGE</strong> to submit. Used letters melt away; fresh tiles drop in.</li>
+          <li>The <strong>KEY LETTER</strong> pays x2 and builds forge heat. Reach heat 5 for 10s of <strong>MOLTEN</strong> state (x3 multiplier)!</li>
+          <li>Goal: Score 150+ points in 90 seconds to master the forge.</li>
+        </ul>
+        <h3>CONTROLS</h3>
+        <p>Type / Click tiles: add to tray &bull; Backspace: remove last &bull; Esc: clear &bull; S: shuffle &bull; X: swap &bull; P: pause &bull; M: mute</p>
+      </div>
+      <button id="btn-start" class="primary-btn">PLAY</button>
+    </section>
+
+    <section id="screen-play" hidden>
+      <header id="hud">
+        <div id="hud-score" class="hud-item">SCORE <span id="val-score">0</span> / 150</div>
+        <div id="hud-time" class="hud-item">
+          <span id="val-time">90</span>s
+          <div id="time-bar"><div id="time-bar-fill"></div></div>
+        </div>
+        <div id="hud-heat" class="hud-item">HEAT <span id="val-heat">0</span>/5</div>
+        <div id="hud-key" class="hud-item">KEY <span id="val-key">E</span></div>
+        <div id="hud-streak" class="hud-item">STREAK <span id="val-streak">0</span></div>
+        <div id="hud-audio"><button id="btn-mute" title="Toggle Mute">🔊 M</button></div>
+      </header>
+
+      <div id="feedback-area">
+        <div id="feedback">Welcome to the forge. Build your first word.</div>
+        <div id="popup-container"></div>
+      </div>
+
+      <div id="forge-middle">
+        <div id="tray-container">
+          <div class="label">FORGE TRAY</div>
+          <div id="tray"></div>
+        </div>
+        <div id="forged-container">
+          <div class="label">FORGED WORDS</div>
+          <div id="forged"></div>
+        </div>
+      </div>
+
+      <div id="rack-container">
+        <div class="label">LETTER RACK</div>
+        <div id="rack"></div>
+      </div>
+
+      <div id="actions">
+        <button id="btn-forge" class="primary-btn">FORGE</button>
+        <button id="btn-shuffle">SHUFFLE (3)</button>
+        <button id="btn-swap">SWAP (3)</button>
+        <button id="btn-clear">CLEAR</button>
+      </div>
+    </section>
+
+    <section id="screen-pause" hidden>
+      <h2>PAUSED</h2>
+      <p>Press P or click to resume</p>
+    </section>
+
+    <section id="screen-end" hidden>
+      <h2 id="end-title">FORGE COOLED</h2>
+      <div id="end-stats"></div>
+      <button id="btn-again" class="primary-btn">PLAY AGAIN</button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
